@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Mono:wght@400;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="projects.css">
+  <style>.repo{margin:18px 0 0;font-weight:700}.repo a{color:inherit;text-decoration:underline;text-underline-offset:4px}.repo a:hover,.repo a:focus-visible{text-decoration-thickness:3px}</style>
 </head>
 <body class="neo">
   <canvas id="net" aria-hidden="true"></canvas>
@@ -50,19 +51,21 @@
           </div>
           <h2>ROGSCO</h2>
           <p class="nc-full">Resilient Online Graph-based Supply Chain Optimization</p>
-          <div class="desc-wrap"><p class="nc-desc clamp">Routing petroleum deliveries from depots to fuel stations on real city road networks, while planning for bottlenecks, structural failures and supply-demand shocks. The network is clustered, risk is learned over time, and trucks are routed inside each cluster. A feedback trigger re-runs the clustering and routing when something changes.</p><button type="button" class="more">Read More</button></div>
-          <p class="run">Tier 1 results · Transportation Bottleneck · Philadelphia · 30 depots, 160 fuel stations</p>
+          <div class="desc-wrap"><p class="nc-desc clamp">Routing petroleum deliveries from depots to fuel stations on real city road networks, while planning for road closures, supplier failures and demand shocks. The network is clustered, closure risk is learned over time, and trucks are routed inside each cluster. A feedback trigger re-runs the clustering and routing when something changes, and an exact optimization model plans the day for a given fleet.</p><button type="button" class="more">Read More</button></div>
+          <p class="run">All three disruptors, simulated closures · Philadelphia · 30 depots, 160 fuel stations</p>
           <div class="stats four">
-            <div><b>85.6%</b><span>DGKCGC wins vs MinCutPool, 1,000 closure draws</span></div>
-            <div><b>0.84</b><span>AUC, TrB-STRA-GAT bottleneck risk</span></div>
-            <div><b>−46%</b><span>robust cost vs OR-Tools routing</span></div>
-            <div><b>−98%</b><span>hazmat violations vs OR-Tools</span></div>
+            <div><b>99.2%</b><span>DGKCGC wins vs MinCutPool, learned leaders, 1,800 trials</span></div>
+            <div><b>0.925</b><span>AUC, TrB-STRA-GAT closure forecasts</span></div>
+            <div><b>−3.0%</b><span>daily cost, optimization model vs hazmat-aware Clarke–Wright (−0.2% vs hazmat-aware OR-Tools, a near tie)</span></div>
+            <div><b>≤1.6%</b><span>above the best possible cost, optimization model, 5 test days</span></div>
           </div>
           <ol class="pipe">
             <li><span>01</span>DGKCGC <em>Disruption Guided Katz–Bonacich Centrality based Graph Clustering</em></li>
             <li><span>02</span>TrB-STRA-GAT <em>spatiotemporal risk-aware graph attention</em></li>
             <li><span>03</span>DRO-RL <em>robust reinforcement-learning routing</em></li>
+            <li><span>04</span>Optimization model <em>exact daily plan for a given fleet</em></li>
           </ol>
+          <p class="repo"><a href="https://github.com/barshneyo/ROGSCO">Read the full write-up on GitHub →</a></p>
         </article>
 
         <article class="nodecard pink" data-for="cgrgc">
